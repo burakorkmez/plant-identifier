@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FAF5E9">
+  <title>Folia — Identify plants from a photo</title>
+  <meta name="description" content="Photograph a plant, compare possible matches, and check toxicity warnings for people, dogs, and cats. Keep a personal history of your finds with Folia.">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/folia.svg">
+  <link rel="preload" href="assets/fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="download-icon" viewBox="0 0 24 24">
+      <path d="M12 3v12m-5-5 5 5 5-5M4 15v3c0 1.6.9 2.5 2.5 2.5h11c1.6 0 2.5-.9 2.5-2.5v-3"/>
+    </symbol>
+    <symbol id="leaf" viewBox="0 0 24 24">
+      <path d="M5.6 18C.6 12.4 5.4 5 11.2 4c4.3-.8 6.1-.6 9-2.1 1 4.9.6 11.6-2.7 15-3.2 3.3-8.4 3.7-11.9 1.1ZM2.8 22c2.6-5.5 7-9.7 12.6-13.1"/>
+    </symbol>
+    <symbol id="camera" viewBox="0 0 24 24">
+      <path d="M4.5 6.5h3l1.2-2a1.9 1.9 0 0 1 1.6-.9h3.4a1.9 1.9 0 0 1 1.6.9l1.2 2h3A2.5 2.5 0 0 1 22 9v9a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18V9a2.5 2.5 0 0 1 2.5-2.5Z"/>
+      <circle cx="12" cy="13.2" r="4.2"/>
+    </symbol>
+    <symbol id="history" viewBox="0 0 24 24">
+      <path d="M2.5 6v5h5M3 10a9 9 0 1 1 1 6.5M12 7v5l3 2"/>
+    </symbol>
+    <symbol id="heart" viewBox="0 0 24 24">
+      <path d="M12 21S2 15 2 8.8C2 3 9 1.5 12 6c3-4.5 10-3 10 2.8C22 15 12 21 12 21Z"/>
+      <path d="M9 12h6m-3-3v6"/>
+    </symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="wrap nav-bar">
+      <a class="brand" href="#top" aria-label="Folia home">
+        <img src="assets/icons/folia.svg" width="42" height="42" alt="">Folia
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#how">How it works</a>
+        <a href="#inside">Inside Folia</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="nav-cta" href="#download">
+        <svg class="icon" aria-hidden="true"><use href="#download-icon"/></svg>
+        Get the app
+      </a>
+      <details class="mobile-nav" name="mobile-navigation">
+        <summary aria-label="Navigation menu"><span></span><span></span></summary>
+        <nav aria-label="Mobile">
+          <a href="#how">How it works</a>
+          <a href="#inside">Inside Folia</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="headline">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#leaf"/></svg> Plant identifier</p>
+          <h1 id="headline">What’s this<br><span>plant?</span></h1>
+          <p class="intro">Snap a photo to identify a plant, check toxicity for people and pets, and save your discoveries.</p>
+          <div class="stores" role="group" aria-label="Download Folia">
+            <button type="button" class="badge ios" popovertarget="ios" aria-label="Download the iOS app" title="Download the iOS app">
+              <img src="assets/icons/app-store.svg" width="120" height="40" alt="Download on the App Store">
+            </button>
+            <button type="button" class="badge android" popovertarget="android" aria-label="Download Android" title="Download Android">
+              <img src="assets/icons/google-play.png" width="646" height="250" alt="Get it on Google Play">
+            </button>
+          </div>
+        </div>
+        <figure class="hero-art">
+          <picture>
+            <source srcset="assets/images/folia-hero-small.webp" media="(max-width: 600px)">
+            <img class="hero-photo" src="assets/images/folia-hero.webp" alt="Using a phone to frame a split Monstera leaf in a sunlit room" width="2496" height="1664" fetchpriority="high">
+          </picture>
+          <figcaption class="plant-tag">
+            <span class="plant-thumb specimen monstera" aria-hidden="true"></span>
+            <span><strong>Monstera</strong><i>Monstera deliciosa</i></span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="steps wrap section-pad" id="how" aria-labelledby="steps-title">
+      <h2 id="steps-title">How it works</h2>
+      <ol class="step-list">
+        <li>
+          <div class="step-art focus-art specimen ivy" aria-hidden="true">
+            <div class="brackets"><b></b><b></b><b></b><b></b></div>
+          </div>
+          <h3><span>1</span>Take a photo</h3>
+          <p>Start with a leaf in natural light. Add up to two more views of the same plant, like a flower or the whole stem.</p>
+        </li>
+        <li>
+          <div class="step-art match-art specimen hydrangea" aria-hidden="true">
+            <div class="match-slip">
+              <strong>Hydrangea</strong><i>Hydrangea macrophylla</i>
+              <span class="confidence">Possible match</span>
+            </div>
+          </div>
+          <h3><span>2</span>Compare matches</h3>
+          <p>Explore up to three possible matches. See common and scientific names, a confidence label, and any toxicity warnings.</p>
+        </li>
+        <li>
+          <div class="step-art collection-art" aria-hidden="true">
+            <div class="print"><span class="specimen foxglove"></span><i>Foxglove</i></div>
+            <div class="print"><span class="specimen daffodil"></span><i>Daffodil</i></div>
+          </div>
+          <h3><span>3</span>Revisit your finds</h3>
+          <p>Folia saves your scans on your phone. Look back through your photos and results, even when you’re offline.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="inside" id="inside" aria-labelledby="inside-title">
+      <div class="wrap tour">
+        <div class="tour-copy">
+          <h2 id="inside-title">Inside Folia</h2>
+          <p class="tour-intro">A field guide for the plants in your life, from the windowsill to the trail.</p>
+          <fieldset class="tour-choices">
+            <legend class="sr-only">Choose an app screen to preview</legend>
+            <label>
+              <input type="radio" name="screen" value="results" checked>
+              <svg class="icon" aria-hidden="true"><use href="#heart"/></svg>
+              <span><strong>Toxicity warnings</strong><span class="short-name">Results</span><span class="tour-detail">See separate warnings for people, dogs, and cats. Follow the source for details. A missing record never means a plant is safe.</span></span>
+            </label>
+            <label>
+              <input type="radio" name="screen" value="home">
+              <svg class="icon" aria-hidden="true"><use href="#leaf"/></svg>
+              <span><strong>Tips for clearer photos</strong><span class="short-name">Home</span><span class="tour-detail">Learn which details to capture, from the edge of a leaf to the shape of the whole plant.</span></span>
+            </label>
+            <label>
+              <input type="radio" name="screen" value="scan">
+              <svg class="icon" aria-hidden="true"><use href="#camera"/></svg>
+              <span><strong>More than one angle</strong><span class="short-name">Scan</span><span class="tour-detail">Use your camera or pick photos from your library. You can add another view to a saved scan and try again.</span></span>
+            </label>
+            <label>
+              <input type="radio" name="screen" value="history">
+              <svg class="icon" aria-hidden="true"><use href="#history"/></svg>
+              <span><strong>Your scan history</strong><span class="short-name">History</span><span class="tour-detail">Browse your finds by date, open a photo full screen, or delete a scan. Your history stays on your phone.</span></span>
+            </label>
+          </fieldset>
+        </div>
+        <div class="tour-stage">
+          <div class="device">
+            <img class="results" src="assets/images/screen-results.webp" alt="Folia’s Monstera result with warnings for people, dogs, and cats" fetchpriority="low">
+            <img class="home" src="assets/images/screen-home.webp" alt="The Folia home screen with three tips for photographing plants" fetchpriority="low">
+            <img class="scan" src="assets/images/screen-scan.webp" alt="A selected plant photo in Folia’s scanner, ready for another view" fetchpriority="low">
+            <img class="history" src="assets/images/screen-history.webp" alt="A saved Monstera photo and match in scan history" fetchpriority="low">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq wrap section-pad" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Frequently asked questions</h2>
+      <div class="questions">
+        <details name="questions">
+          <summary>Do I need an account?</summary>
+          <p>No. Open Folia and start with a photo. There’s no sign-up, subscription, or advertising.</p>
+        </details>
+        <details name="questions">
+          <summary>Can I use a photo I’ve already taken?</summary>
+          <p>Yes. Choose a photo from your library in the Scan tab. You can use up to three photos of the same plant for each identification.</p>
+        </details>
+        <details name="questions">
+          <summary>How accurate is a plant identification?</summary>
+          <p>Even a clear photo can lead to several possible matches. Folia shows how certain the match is and tells you when it’s unsure. Compare the details and try adding another angle before relying on a name.</p>
+        </details>
+        <details name="questions">
+          <summary>Can Folia tell me if a plant is safe for my pet?</summary>
+          <p>A photo can’t prove a plant is safe. Folia checks for published warnings from <a href="https://plants.ces.ncsu.edu/" target="_blank" rel="noopener noreferrer">NC State Extension</a> for each possible match. Records can be incomplete. If you suspect your pet ate a harmful plant, contact a veterinarian or <a href="https://www.aspca.org/pet-care/aspca-poison-control" target="_blank" rel="noopener noreferrer">ASPCA Poison Control</a> in the US.</p>
+        </details>
+        <details name="questions">
+          <summary>What happens to my photos?</summary>
+          <p>When you tap Identify, Folia sends the selected photos through its server to OpenAI for analysis. The server removes image metadata before forwarding the photos. Your scan history is saved on your phone. Deleting a scan leaves your original photos in your library.</p>
+        </details>
+        <details name="questions">
+          <summary>Does Folia work offline?</summary>
+          <p>New identifications and source links need an internet connection. You can open saved photos, matches, and warnings from History offline.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="closing wrap" id="download" aria-labelledby="download-title">
+      <div>
+        <h2 id="download-title">Ready for your<br>first scan?</h2>
+        <div class="stores" role="group" aria-label="Download Folia">
+          <button type="button" class="badge ios" popovertarget="ios" aria-label="Download the iOS app" title="Download the iOS app">
+            <img src="assets/icons/app-store.svg" width="120" height="40" alt="Download on the App Store">
+          </button>
+          <button type="button" class="badge android" popovertarget="android" aria-label="Download Android" title="Download Android">
+            <img src="assets/icons/google-play.png" width="646" height="250" alt="Get it on Google Play">
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <a class="brand" href="#top" aria-label="Folia home"><img src="assets/icons/folia.svg" width="36" height="36" alt="">Folia</a>
+    <nav aria-label="Footer">
+      <button type="button" popovertarget="ios">Download the iOS app</button>
+      <button type="button" popovertarget="android">Download Android</button>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <span class="copyright">© 2026 Folia</span>
+    <a class="back-top" href="#top" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
+  </footer>
+
+  <section class="availability" id="ios" popover aria-labelledby="ios-title">
+    <button type="button" popovertarget="ios" popovertargetaction="hide" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    <img src="assets/icons/folia.svg" width="54" height="54" alt="">
+    <h2 id="ios-title">Folia for iOS</h2>
+    <p>This is a preview of Folia. The iPhone app isn’t available on the App Store yet.</p>
+  </section>
+  <section class="availability" id="android" popover aria-labelledby="android-title">
+    <button type="button" popovertarget="android" popovertargetaction="hide" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    <img src="assets/icons/folia.svg" width="54" height="54" alt="">
+    <h2 id="android-title">Folia for Android</h2>
+    <p>This is a preview of Folia. The Android app isn’t available on Google Play yet.</p>
+  </section>
+</body>
+</html>

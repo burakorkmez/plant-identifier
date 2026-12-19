@@ -1,0 +1,15 @@
+node_modules/
+.expo/
+dist/
+coverage/
+expo-env.d.ts
+.env*
+!.env.example
+*.tsbuildinfo
+*.log
+.DS_Store
+/ios
+/android
+
+# Personal UI reference used in the tutorial
+/design/ui-design-ref.png

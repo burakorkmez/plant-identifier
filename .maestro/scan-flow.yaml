@@ -1,0 +1,21 @@
+# Start on Scan with one test image selected. One live identification. Deletes the new result.
+appId: host.exp.Exponent
+---
+- assertVisible: "Remove photo 1"
+- tapOn: "History"
+- assertVisible: "Scan history"
+- tapOn: "Scan"
+- assertVisible: "Remove photo 1"
+- tapOn: "Identify"
+- extendedWaitUntil:
+    visible: "Expand photo 1 of 1"
+    timeout: 38000
+- tapOn: "Expand photo 1 of 1"
+- tapOn: "Close photo"
+- scrollUntilVisible:
+    element: "Call ASPCA Animal Poison Control, 888-426-4435"
+    direction: DOWN
+- assertVisible: "Call Poison Help, 1-800-222-1222"
+- tapOn: "Delete scan"
+- tapOn: "Delete"
+- assertVisible: "Choose a photo"

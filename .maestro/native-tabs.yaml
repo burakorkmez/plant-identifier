@@ -1,0 +1,16 @@
+# Start on Home with an empty draft. No API requests.
+appId: host.exp.Exponent
+---
+- tapOn: "Home"
+- tapOn: "Scan"
+- assertVisible: "Open photo library"
+- tapOn: "Home"
+- tapOn: "Scan a plant"
+- assertVisible: "Open photo library"
+- assertVisible: "Choose a photo"
+- tapOn: "History"
+- assertVisible: "Scan history"
+- tapOn: "Scan"
+- assertVisible: "Plant scanner"
+- tapOn: "Home"
+- assertVisible: "Scan a plant"

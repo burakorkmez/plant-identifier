@@ -1,0 +1,59 @@
+{
+  "expo": {
+    "name": "Folia",
+    "slug": "folia-plant-identifier",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "folia",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "bundleIdentifier": "com.folia.plantidentifier",
+      "supportsTablet": false
+    },
+    "android": {
+      "package": "com.folia.plantidentifier",
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO"
+      ],
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/sprig.png",
+        "backgroundColor": "#FAF5E9"
+      }
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "expo-sqlite",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#FAF5E9",
+          "image": "./assets/sprig.png",
+          "imageWidth": 104
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Folia uses the camera to take photos of the plant you want to identify.",
+          "recordAudioAndroid": false,
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Choose photos of one plant to add to your scan.",
+          "microphonePermission": false
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "icon": "./assets/icon.png",
+    "web": {
+      "output": "server"
+    }
+  }
+}

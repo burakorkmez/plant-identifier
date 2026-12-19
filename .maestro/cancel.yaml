@@ -1,0 +1,8 @@
+# Start on Scan with one test image selected. This can incur an API charge.
+appId: host.exp.Exponent
+---
+- assertVisible: "Remove photo 1"
+- tapOn: "Identify"
+- tapOn: "Cancel"
+- assertVisible: "Remove photo 1"
+- assertVisible: "Identify"
